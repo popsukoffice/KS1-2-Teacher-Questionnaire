@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EP Teacher Questionnaire &mdash; KS1 &amp; KS2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1b2d50;--teal:#2e8b7a;--teal-lt:#eaf4f2;--teal-dk:#246b5c;--amber:#d97a2e;--amber-lt:#fdf1e6;--red:#c0392b;--red-lt:#fdf0ee;--green:#27734a;--slate:#4a5568;--mid:#6b7280;--border:#dde3ed;--bg:#f4f6fb;--white:#fff;--fh:'Playfair Display',Georgia,serif;--fb:'DM Sans',-apple-system,sans-serif;--r:14px;--sh:0 2px 18px rgba(27,45,80,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:var(--fb);color:var(--navy);font-size:16px;line-height:1.65;-webkit-tap-highlight-color:transparent}
+input,textarea,select,button{font-family:var(--fb);font-size:15px}
+.hdr{background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 3px 16px rgba(0,0,0,.28)}
+.hdr h1{font-family:var(--fh);color:#fff;font-size:16px;line-height:1.2}
+.hdr .sub{color:rgba(255,255,255,.5);font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.pct{background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
+.sv-bar{background:var(--teal);color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:500;transition:opacity .4s;height:34px}
+.sv-bar.hidden{opacity:0;pointer-events:none}
+.snav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--border);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snav::-webkit-scrollbar{display:none}
+.npill{flex:0 0 auto;padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:500;border:1.5px solid var(--border);background:#fff;color:var(--slate);cursor:pointer;white-space:nowrap;transition:all .15s}
+.npill.act{background:var(--navy);border-color:var(--navy);color:#fff}
+.npill.vis{border-color:var(--teal);color:var(--teal)}
+.fw{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.sh{margin:22px 0 14px}
+.sbadge{display:inline-flex;align-items:center;background:var(--navy);color:#fff;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:8px}
+.sh h2{font-family:var(--fh);font-size:21px;margin-bottom:4px}
+.sh p{font-size:14px;color:var(--slate)}
+.card{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh)}
+.card label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:7px}
+.card input[type=text],.card input[type=email],.card input[type=tel],.card input[type=number],.card select,.card textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;color:var(--navy);background:var(--bg);transition:border-color .15s}
+.card input:focus,.card select:focus,.card textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+.card textarea{min-height:76px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:500px){.fr{grid-template-columns:1fr}.fr3{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--mid);font-style:italic;margin-bottom:8px;margin-top:-2px}
+.rg{display:flex;flex-direction:column;gap:7px}
+.ro{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-size:14px;transition:all .12s}
+.ro:hover{border-color:var(--teal);background:var(--teal-lt)}
+.ro.sel{border-color:var(--teal);background:var(--teal-lt);font-weight:500}
+.ro input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0}
+.rg-inline{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rg-inline .ro{flex:0 0 auto;width:auto}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:480px){.cg{grid-template-columns:1fr}}
+.co{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13.5px;transition:all .12s}
+.co:hover{border-color:var(--teal);background:var(--teal-lt)}
+.co.sel{border-color:var(--teal);background:var(--teal-lt)}
+.co input{accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.qb{background:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:10px;box-shadow:var(--sh)}
+.qb .q{font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.qb .qh{font-size:12px;color:var(--mid);font-style:italic;margin-bottom:8px}
+.qb textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;color:var(--navy);background:var(--bg);min-height:76px;resize:vertical;transition:border-color .15s}
+.qb textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+.tsec{background:#fff;border-radius:var(--r);margin-bottom:12px;overflow:visible;box-shadow:var(--sh)}
+.tttl{background:var(--bg);padding:11px 16px;font-size:14px;font-weight:600;color:var(--navy);border-bottom:1px solid var(--border);border-radius:var(--r) var(--r) 0 0}
+.tchdr{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-bottom:1px solid var(--border)}
+.tchdr span{padding:7px 14px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tchdr .shdr{color:var(--green);border-right:1px solid var(--border)}
+.tchdr .dhdr{color:var(--red)}
+.tbody{display:grid;grid-template-columns:1fr 1fr}
+.tcol{display:flex;flex-direction:column}
+.tcol.sc{border-right:1px solid var(--border)}
+.ti{display:flex;align-items:flex-start;gap:9px;padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s;font-size:13.5px;line-height:1.4}
+.ti:last-child{border-bottom:none}
+.ti:hover{background:var(--bg)}
+.ti input[type=checkbox]{flex-shrink:0;width:17px;height:17px;margin-top:2px;accent-color:var(--teal)}
+.tcol.dc .ti input[type=checkbox]{accent-color:var(--red)}
+.dex{display:none;padding:12px 14px 14px;background:#fff8f6;border-top:1px solid #f5cfc9;border-bottom:1px solid #f5cfc9}
+.dex.open{display:block}
+.dex .dlbl{font-size:13px;font-weight:600;color:var(--red);margin-bottom:5px;display:block}
+.dex textarea{width:100%;padding:10px 12px;border:1.5px solid #f5cfc9;border-radius:8px;font-size:14px;color:var(--navy);background:#fff;min-height:68px;resize:vertical}
+.dex textarea:focus{outline:none;border-color:var(--red)}
+.dex textarea::placeholder{color:#c8a8a0;font-style:italic}
+.dex .egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.dex .egrid{grid-template-columns:1fr}}
+.tnotes{padding:12px 16px;background:var(--bg);border-top:1px solid var(--border);border-radius:0 0 var(--r) var(--r)}
+.tnotes label{font-size:13px;font-weight:500;color:var(--slate);margin-bottom:6px;display:block}
+.tnotes textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--navy);background:#fff;min-height:64px;resize:vertical}
+.tnotes textarea:focus{outline:none;border-color:var(--teal)}
+.obox{background:var(--amber-lt);border:1.5px solid #e8b580;border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.obox h3{font-family:var(--fh);font-size:16px;color:var(--amber);margin-bottom:4px}
+.obox p{font-size:13px;color:var(--slate);margin-bottom:12px}
+.oi{margin-bottom:10px}
+.oi label{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:5px;display:block}
+.oi textarea{width:100%;padding:10px 12px;border:1.5px solid #e8b580;border-radius:8px;font-size:14px;color:var(--navy);background:#fff;min-height:60px;resize:vertical}
+.oi textarea:focus{outline:none;border-color:var(--amber)}
+.oi textarea::placeholder{color:#c8a888;font-style:italic}
+.att-wrap{overflow-x:auto}
+.att-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.att-t th{background:var(--navy);color:#fff;padding:9px 10px;font-weight:500;font-size:12px;white-space:nowrap}
+.att-t td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.att-t tr:nth-child(even) td{background:var(--bg)}
+.att-t tr:last-child td{border-bottom:none}
+.att-t input[type=radio]{accent-color:var(--navy);width:15px;height:15px}
+.yrin{width:54px;padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;text-align:center}
+.prt{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:12px}
+.prr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px}
+.prr:last-child{border-bottom:none}
+.prr input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--navy)}
+.prrl{flex:1;cursor:pointer}
+.prrs{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mid);flex-shrink:0}
+.prrs select{padding:4px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:13px;color:var(--navy);background:var(--bg)}
+.iw{max-width:560px;margin:40px auto;padding:16px}
+.ic{background:#fff;border-radius:20px;padding:32px 28px;box-shadow:var(--sh)}
+.ic h2{font-family:var(--fh);font-size:24px;margin-bottom:8px}
+.ic .st{color:var(--mid);font-size:14px;margin-bottom:20px}
+.infobox{background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:15px 17px;margin:18px 0;font-size:14px;color:var(--navy)}
+.infobox strong{display:block;color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.infobox p{margin-bottom:7px}
+.infobox p:last-child{margin-bottom:0}
+.resbox{background:var(--amber-lt);border:1.5px solid var(--amber);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14px}
+.resbox strong{color:var(--amber);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.btn{display:block;width:100%;padding:14px 20px;border-radius:10px;border:none;font-size:15px;font-weight:600;cursor:pointer;text-align:center;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btp{background:var(--teal);color:#fff;margin-bottom:10px;box-shadow:0 4px 14px rgba(46,139,122,.3)}
+.bts{background:#fff;color:var(--navy);border:1.5px solid var(--border);margin-bottom:10px}
+.btf{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(27,45,80,.3)}
+.bte{background:#2c7a2c;color:#fff;box-shadow:0 4px 14px rgba(44,122,44,.3);margin-bottom:10px}
+.nbs{display:flex;gap:10px;margin-top:24px}
+.nbs .btn{flex:1}
+.dw{max-width:560px;margin:40px auto;padding:16px;text-align:center}
+.dc{background:#fff;border-radius:20px;padding:28px;box-shadow:var(--sh)}
+.dc h2{font-family:var(--fh);font-size:22px;margin-bottom:10px}
+.dc p{color:var(--slate);font-size:14px;margin-bottom:12px}
+.rpre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:left;font-size:12.5px;line-height:1.7;white-space:pre-wrap;max-height:380px;overflow-y:auto;margin:14px 0;color:var(--navy)}
+.sinote{background:var(--teal-lt);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--navy);margin-bottom:14px;border:1px solid #b8dcd8}
+.teach-note{background:#fffbf0;border:1.5px solid #e8c96a;border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--navy);margin-bottom:14px}
+.attbar-bg{height:18px;background:#e8edf5;border-radius:10px;overflow:hidden;margin:10px 0 4px}
+.attbar{height:100%;border-radius:10px;transition:width .4s;background:var(--teal)}
+.attbar.amber{background:var(--amber)}
+.attbar.red{background:var(--red)}
+.attlabel{font-size:12px;color:var(--mid);text-align:right}
+.email-input{display:flex;gap:8px;margin-bottom:12px}
+.email-input input{flex:1;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;color:var(--navy);background:var(--bg)}
+.email-input input:focus{outline:none;border-color:var(--teal);background:#fff}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SK='ep_ks2_teacher_v1';
+
+const SECS=[
+  {id:'det',t:'Setting Details',i:'🏫'},
+  {id:'bg',t:'Background',i:'📋'},
+  {id:'att',t:'Attendance',i:'📅'},
+  {id:'sup',t:'Support in Place',i:'🤝'},
+  {id:'pri',t:'Main Concerns',i:'⭐'},
+  {id:'phy',t:'A: Physical & Sensory',i:'🏃'},
+  {id:'com',t:'B: Communication',i:'💬'},
+  {id:'sem',t:'C: Emotional & Social',i:'❤️'},
+  {id:'cog',t:'D: Learning',i:'🧠'},
+  {id:'cv',t:"Child's Voice",i:'🗣️'},
+  {id:'tv',t:'Teacher Views',i:'👩‍🏫'},
+];
+
+const DH={
+  phys_h2_d:['e.g., struggles to read the board at the front, sits very close to the whiteboard','e.g., optician referral made, larger print resources, seated at the front'],
+  phys_h3_d:['e.g., mishears instructions, does not respond when called across the room','e.g., face child when speaking, close proximity for instructions, audiology referral'],
+  phys_h4_d:['e.g., insulin at lunchtime, inhaler before PE managed by named adult','e.g., individual healthcare plan in place, named adult manages medication'],
+  phys_s1_d:['e.g., refuses art materials, distressed by wet clothing, uniform causes daily meltdown','e.g., alternative materials, seamless clothing, pre-warn before touch activities'],
+  phys_s2_d:['e.g., cannot work near windows, covers eyes outdoors, avoids sunlit areas','e.g., seated away from windows, sunglasses on trips, dimmer working space'],
+  phys_s3_d:['e.g., gags at lunch smells, distressed by cleaning products, refuses hall at meal times','e.g., unscented products, eats in quieter area, pre-warned before strong smells'],
+  phys_s4_d:['e.g., covers ears at fire drills, distressed in lunch hall or assembly','e.g., ear defenders available, pre-warned before loud events, quieter workspace'],
+  phys_s5_d:['e.g., constant spinning, licking objects, seeks crashing into furniture in classroom','e.g., movement breaks, sensory diet, OT referral, fidget tools at desk'],
+  phys_f1_d:['e.g., struggles with scissors, spills drinks, drops equipment constantly','e.g., adapted scissors, velcro shoes, OT referral, pencil grip aid'],
+  phys_f2_d:['e.g., hand fatigues after short writing tasks, slow, very poor pencil control','e.g., pencil grip, slanted board, typing as alternative, shorter writing tasks'],
+  phys_f3_d:['e.g., takes very long to change for PE, cannot manage buttons independently','e.g., velcro fastenings, elasticated clothing, extra time and support for PE'],
+  phys_f4_d:['e.g., spills counters, cannot manipulate beads, drops all small items','e.g., larger equipment, tray to contain, adult partner for fine motor tasks'],
+  phys_g1_d:['e.g., falls on stairs regularly, very slow on uneven ground, trips on flat surfaces','e.g., adult support on stairs, handrail use, seated at end of row'],
+  phys_g2_d:['e.g., consistently sits out PE, avoids climbing frames, refuses all physical activities','e.g., physio referral, modified PE, structured motor skill programme'],
+  phys_g3_d:['e.g., sits out in PE during ball activities, cannot throw or catch at all','e.g., larger soft balls, peer partner, shorter distances, praise for attempts'],
+  phys_g4_d:['e.g., knocks equipment off desks regularly, bumps into other children when moving','e.g., clear walkways, wider personal workspace, body-awareness activities, OT'],
+  phys_d2_d:['e.g., will not eat school dinners, extreme distress at smell of food in hall','e.g., packed lunch with safe foods, eats with trusted adult, dietitian referral'],
+  phys_d3_d:['e.g., falls asleep in afternoon lessons, very difficult to engage after lunch','e.g., alerting activities, movement breaks, key learning prioritised in mornings'],
+  phys_d4_d:['e.g., wets themselves in class, needs regular reminders, accidents frequently','e.g., toilet schedule, discrete adult prompt, continence referral if needed'],
+  phys_d5_d:['e.g., takes 20+ minutes to change for PE, still needs help at age 8 or 9','e.g., elasticated waists, velcro shoes, extra time, support from teaching assistant'],
+  phys_safe1_d:['e.g., runs out of class without warning, does not stop when told, no road awareness','e.g., visual stop signal, adult near exits, risk assessment updated'],
+  phys_safe2_d:['e.g., climbs dangerously, runs without looking at others, creates hazards for peers','e.g., supervised outdoor time, designated safe zone, adult proximity outdoors'],
+  phys_safe3_d:['e.g., wanders on school trips, does not hold hands, attempts to cross roads independently','e.g., 1:1 adult on trips, high-vis vest, wrist link, risk assessment'],
+  phys_safe4_d:['e.g., shares personal details with strangers, follows unknown adults willingly','e.g., explicit PSHE teaching, role play, school safety plan'],
+  phys_safe5_d:['e.g., steps into roads without looking, does not respond to traffic signals','e.g., close supervision near roads, road safety programme, social story'],
+  comm_s2_d:['e.g., does not greet adults or respond to greetings from staff or peers','e.g., model and prompt greetings, peer buddy programme, SALT support'],
+  comm_s3_d:['e.g., points, acts out or cries rather than using words to request help','e.g., SALT referral, teach request phrases, visual prompt cards'],
+  comm_s4_d:['e.g., waits passively when stuck, never raises hand or calls out for help','e.g., teach I need help card, regular proactive check-ins from adult'],
+  comm_s5_d:['e.g., nods and moves on when clearly confused, never asks can you explain that again','e.g., model asking for clarification, praise when they do, check understanding back'],
+  comm_s6_d:["e.g., says I don't know to every question, cannot explain their thinking to adults","e.g., sentence stems I think because, paired talk, SALT support"],
+  comm_s7_d:['e.g., never initiates conversation with peers or adults, only speaks when spoken to','e.g., structured conversation tasks, social skills group, peer buddy system'],
+  comm_l2_d:['e.g., looks away when spoken to, misses non-verbal cues from adults and peers','e.g., reduce demands on eye contact, seated facing speaker, SALT input'],
+  comm_l3_d:['e.g., does not respond when name called, delayed response, seems to ignore staff','e.g., light touch before speaking, get to eye level, use name with visual cue'],
+  comm_l4_d:['e.g., starts task then stops, seems to hear but does not follow through','e.g., 1:1 instruction first, check understanding, written task card on desk'],
+  comm_l5_d:['e.g., cannot retain two-step instruction, needs constant repeating from staff','e.g., one instruction at a time, written steps, confirm understanding before starting'],
+  comm_l6_d:['e.g., distressed in noisy class or hall, ear covering, cannot focus when noisy','e.g., ear defenders, quieter workspace, pre-warn about noisy periods'],
+  comm_u2_d:["e.g., took it's raining cats and dogs literally, confused by classroom idioms daily",'e.g., explain figurative language explicitly, avoid idioms, SALT referral'],
+  comm_u3_d:['e.g., cannot tell when a peer is upset or being sarcastic, misreads social situations','e.g., teach facial cues using pictures, SALT support, social stories, autism assessment'],
+  comm_u4_d:['e.g., appears to listen but cannot answer any questions about what was said','e.g., comprehension checks, shorter chunks of information, paired clarification tasks'],
+  comm_u5_d:['e.g., cannot tell you what a lesson was about, cannot identify main points','e.g., graphic organisers, adult scribe key points, verbal summaries before tasks'],
+  comm_u6_d:['e.g., nods and smiles when clearly has not understood any instruction given','e.g., show me check-ins, model asking for help, smaller group instruction'],
+  comm_p2_d:['e.g., interrupts constantly, talks over others, cannot wait for their turn at all','e.g., talking tokens, visual turn cues, structured conversation activities'],
+  comm_p3_d:['e.g., speaks to the headteacher the same as they speak to friends, inappropriate informality','e.g., explicit teaching of communication contexts, role play different situations'],
+  comm_p5_d:['e.g., extreme distress at gentle teasing from peers, interprets all banter as attacks','e.g., social skills group, rehearse responses with trusted adult, SALT support'],
+  comm_p6_d:['e.g., minor disagreements quickly escalate to physical conflict or extreme distress','e.g., adult mediation, conflict resolution scripts, lunchtime adult support'],
+  comm_p7_d:['e.g., cannot understand why a peer is upset if they did not intend to hurt them','e.g., perspective-taking activities, emotion coaching, SALT, storytelling approach'],
+  sem_e2_d:['e.g., meltdown if timetable changes even with advance notice, extreme distress with supply teacher','e.g., visual timetable, advance warning always, transition object, familiar adult present'],
+  sem_e3_d:['e.g., tears up work after one mistake, refuses to continue after any error','e.g., growth mindset approach, validate effort, break tasks down further, safe to fail culture'],
+  sem_e4_d:['e.g., physically aggressive when frustrated, takes a very long time to calm in school','e.g., regulation toolkit, movement break, calm space, co-regulation, CAMHS referral'],
+  sem_e5_d:["e.g., says I'm fine when clearly dysregulated, cannot name any of their feelings",'e.g., feelings check-in routine, Zones of Regulation, emotion coaching, ELSA referral'],
+  sem_e6_d:['e.g., bottles everything up in school then explodes, acts out physically instead of talking','e.g., daily emotional check-ins, emotion cards, trusted key adult relationship'],
+  sem_e7_d:['e.g., no effective strategies observed in school — shuts down completely or lashes out','e.g., regulation toolkit (breathing, movement, calm space), CAMHS referral'],
+  sem_e8_d:['e.g., refuses to attempt work if there is any risk of being wrong, storms off when redirected','e.g., private quiet feedback, soften correction language, praise before redirect'],
+  sem_e9_d:['e.g., refuses most tasks in school, passive in all lessons, persistent low motivation','e.g., high-interest topics, choice in task format, short achievable bursts, reward system'],
+  sem_e10_d:['e.g., very distressed moving between lessons, cannot leave the room calmly','e.g., transition warnings, visual countdown timer, transition buddy or object'],
+  sem_s3_d:['e.g., physical conflicts during every break time, daily confrontations in class','e.g., adult mediation, conflict scripts, lunchtime support, SEMH intervention'],
+  sem_s4_d:['e.g., sabotages group tasks, takes over completely or refuses to contribute','e.g., paired work first, structured roles, close adult proximity during groups'],
+  sem_s5_d:['e.g., consistently alone at break, rejected by peers, tells staff nobody likes me','e.g., lunchtime clubs, supported play sessions, peer buddy scheme, ELSA support'],
+  sem_s6_d:['e.g., hides at break time, refuses to go outside, only comfortable with adults','e.g., structured activities at break, social skills group, buddy system'],
+  sem_s7_d:['e.g., cannot tolerate any banter, interprets playful teasing as deliberate cruelty','e.g., social skills group, teach joking vs teasing explicitly, SALT, autism assessment'],
+  sem_s8_d:['e.g., insists on controlling every group situation, tears up shared work if corrected','e.g., role play compromise, adult-modelled negotiation, structured cooperative tasks'],
+  sem_s9_d:['e.g., talks over peers constantly, grabs resources, cannot wait for anything in school','e.g., talking tokens, circle time, visual turn-taking cue, structured games'],
+  cog_sub1_d:['e.g., reads very slowly, guesses at words, very poor reading comprehension in lessons','e.g., reading intervention, phonics support, adult reader for written tasks, reading age assessment'],
+  cog_sub2_d:['e.g., avoids all writing, very poor spelling, pieces are extremely short and unstructured','e.g., word banks, writing frames, scribe, typing alternative, writing intervention programme'],
+  cog_sub3_d:['e.g., does not know key number facts by expected year, cannot understand place value','e.g., concrete resources, maths intervention, calculator for some tasks, maths age assessment'],
+  cog_sub4_d:['e.g., same word spelled differently every time, cannot retain any spelling rules across sessions','e.g., personal dictionary, structured spelling programme, allow phonetic approximation'],
+  cog_sub5_d:['e.g., completely illegible handwriting, hand fatigues within minutes, extremely slow writer','e.g., pencil grip, slanted board, allow typing, OT referral for handwriting programme'],
+  cog_lb2_d:['e.g., puts pen down after first difficulty, stares at page, never attempts independently','e.g., break into tiny steps, immediate adult support, celebrate any attempt'],
+  cog_lb3_d:['e.g., refuses tasks set at any level above comfort, will not attempt anything challenging','e.g., lower entry point, scaffold heavily, praise effort over outcome'],
+  cog_lb4_d:['e.g., extreme reaction to any feedback — tears up work, storms off, becomes aggressive','e.g., private feedback only, two stars and a wish approach, warn before feedback given'],
+  cog_lb5_d:['e.g., cannot move past a mistake in any lesson, becomes very distressed and disengaged','e.g., normalise mistakes explicitly, growth mindset culture, safe-to-fail classroom environment'],
+  cog_i1_d:['e.g., sits waiting for adult to initiate every single task across every lesson','e.g., task cards on desk, visual what to do when stuck prompt, independence modelling'],
+  cog_i2_d:['e.g., forgets instruction before completing first step, needs constant adult redirecting','e.g., written task list on desk, one instruction at a time, visual schedule of tasks'],
+  cog_i3_d:['e.g., loses PE kit, homework, reading books, stationery — every week without fail','e.g., checklist inside bag, spare copies kept at school, homework on school platform'],
+  cog_i4_d:['e.g., completely off task the moment adult moves away, cannot self-regulate work time','e.g., regular brief check-ins every 5 minutes, short tasks with immediate reward'],
+  cog_i5_d:['e.g., homework never attempted, significant family distress when homework set','e.g., reduce homework demands, home-school diary, support planning tasks at home'],
+  cog_a1_d:['e.g., constantly distracted by any movement or noise, drifts off within 2 minutes','e.g., seated near teacher, minimal desk clutter, attention check-ins every 5 minutes'],
+  cog_a2_d:['e.g., once distracted cannot refocus at all without 1:1 adult support every time','e.g., agreed refocus cue (hand signal or tap), return-to-task prompt card on desk'],
+  cog_a3_d:['e.g., lesson content taught one day completely absent the next, no retention at all','e.g., daily review, retrieval practice, overlearning, spaced repetition programme'],
+  cog_a4_d:['e.g., meltdown when supply teacher takes the class, extreme distress if hall layout changes','e.g., visual timetable, advance notice always, familiar adult present during any changes'],
+  cog_a5_d:['e.g., insists there is only one correct way to do everything, completely stuck when approach fails','e.g., model multiple approaches, flexible thinking activities, prepare for alternatives explicitly'],
+  cog_se1_d:['e.g., arguments during every group task, refuses to sit near peers for any lesson','e.g., paired work before groups, structured roles with adult facilitation'],
+  cog_se2_d:['e.g., asks is this right every 2 minutes, cannot proceed without adult reassurance','e.g., brief reassurance then redirect, build independence gradually, confidence work'],
+  cog_se3_d:['e.g., throws pencil when wrong, refuses work after any setback during lessons','e.g., co-regulation before escalation, calm space, emotion coaching, SEMH support'],
+  cog_se4_d:['e.g., sits entirely alone, physically removes self from any group task attempted','e.g., paired work first, structured roles in groups, proximity support, social skills group'],
+};
+
+const TDATA={
+  phy:[
+    {id:'hlth',t:'1. Health',ps:[
+      {id:'phys_h1',s:'No health difficulties affecting school life or learning',d:'Health difficulties that affect school life or learning'},
+      {id:'phys_h2',s:'Good vision — reads board and resources without difficulty',d:'Possible vision difficulties — may need or have glasses'},
+      {id:'phys_h3',s:'Good hearing — responds normally to instructions',d:'Possible hearing difficulties — inconsistent response to spoken input'},
+      {id:'phys_h4',s:'No regular medication or medical procedures needed during school day',d:'Needs regular medication or medical procedures during school day'},
+    ],n:'n_phys_hlth'},
+    {id:'sens',t:'2. Sensory Processing',ps:[
+      {id:'phys_s1',s:'Comfortable with a range of textures and touch in activities',d:'Distressed by certain textures, clothing or types of touch in school'},
+      {id:'phys_s2',s:'Comfortable with light levels across different areas of school',d:'Difficulty with bright light, sunshine or lighting in school spaces'},
+      {id:'phys_s3',s:'Comfortable with everyday smells in school (lunch, art, cleaning)',d:'Distressed by certain smells in school — reacts unusually to everyday smells'},
+      {id:'phys_s4',s:'Comfortable with everyday noise levels in school',d:'Distressed or overwhelmed by noise in class, hall, playground or assembly'},
+      {id:'phys_s5',s:'Engages with sensory experiences in a typical way for their age',d:'Unusually seeks out or avoids sensory experiences compared to peers'},
+    ],n:'n_phys_sens'},
+    {id:'fine',t:'3. Fine Motor Skills',ps:[
+      {id:'phys_f1',s:'Uses hands and fingers well for school tasks (writing, scissors, resources)',d:'Struggles with fine motor tasks — significantly behind peers in school'},
+      {id:'phys_f2',s:'Holds pencil comfortably with a maturing grasp',d:'Difficulty gripping pencil — fatigues or tires very quickly with written tasks'},
+      {id:'phys_f3',s:'Manages PE changing independently within a reasonable time',d:'Difficulty managing PE changing — needs full adult support'},
+      {id:'phys_f4',s:'Can manipulate small resources independently in lessons',d:'Cannot manipulate small items independently in lessons'},
+    ],n:'n_phys_fine'},
+    {id:'grss',t:'4. Gross Motor Skills',ps:[
+      {id:'phys_g1',s:'Moves safely around school (corridors, stairs, playground)',d:'Struggles with balance, coordination or body control compared to peers'},
+      {id:'phys_g2',s:'Joins in PE and physical play confidently',d:'Poor coordination — avoids or is unable to access PE and physical activities'},
+      {id:'phys_g3',s:'Good hand-eye coordination in PE (throwing, catching, kicking)',d:'Difficulty with ball skills in PE — significantly behind peers'},
+      {id:'phys_g4',s:'Moves around school without bumping into objects or people',d:'Consistently bumps into objects, furniture or people — appears very clumsy'},
+    ],n:'n_phys_grss'},
+    {id:'dly',t:'5. Daily Routines & Self-Care in School',ps:[
+      {id:'phys_d1',s:'Manages school day routines independently (eating, toileting, PE)',d:'Struggles with daily self-care routines in school'},
+      {id:'phys_d2',s:'Eats a reasonable variety of foods at lunchtime',d:'Very restricted diet — extreme eating difficulties in school'},
+      {id:'phys_d3',s:'Appears rested and alert — sleep does not appear to affect school functioning',d:'Appears exhausted in school — fatigue significantly affects learning'},
+      {id:'phys_d4',s:'Uses the toilet independently and reliably in school',d:'Cannot use toilet independently — needs adult support or has accidents'},
+      {id:'phys_d5',s:'Changes for PE independently within a reasonable time',d:'Cannot change for PE independently — needs significant adult help'},
+    ],n:'n_phys_dly'},
+    {id:'saf',t:'6. Staying Safe in School & Community',ps:[
+      {id:'phys_safe1',s:'Understands and follows safety instructions reliably in school',d:'Difficulty following safety instructions — runs, ignores stop signals from staff'},
+      {id:'phys_safe2',s:'Safe in the playground and school outdoor areas',d:'Unsafe in playground — constant supervision required to prevent injury'},
+      {id:'phys_safe3',s:'Safe on school trips and in the community',d:'Unsafe on trips — wanders, does not stop, no road awareness'},
+      {id:'phys_safe4',s:'Understands basic stranger safety in age-appropriate way',d:'No understanding of stranger danger — approaches anyone without concern'},
+      {id:'phys_safe5',s:'Understands and applies basic road safety',d:'No road safety awareness — significant risk near roads'},
+    ],n:'n_phys_saf'},
+  ],
+  com:[
+    {id:'spk',t:'1. Speaking (Expressive Communication)',ps:[
+      {id:'comm_s1',s:'Speech is clear and easy to understand for familiar and unfamiliar staff',d:'Speech is unclear — difficult to understand even for familiar staff'},
+      {id:'comm_s2',s:'Greets adults and peers and responds to greetings in school',d:'Does not greet others or respond to greetings from staff or peers'},
+      {id:'comm_s3',s:'Can express needs, wants and opinions verbally in school',d:'Cannot express needs, wants or opinions verbally in school'},
+      {id:'comm_s4',s:'Asks for help when needed without adult prompting',d:'Does not ask for help — waits passively or acts out instead'},
+      {id:'comm_s5',s:'Asks questions when confused or wants to learn more',d:'Does not ask questions when confused — appears to pretend to understand'},
+      {id:'comm_s6',s:'Can explain their thinking and reasoning to staff and peers',d:'Cannot explain their thinking or reasoning in lessons'},
+      {id:'comm_s7',s:'Initiates conversations with adults and peers in school',d:'Never initiates conversation — only speaks when directly spoken to'},
+    ],n:'n_comm_spk'},
+    {id:'lst',t:'2. Listening (Receptive Language)',ps:[
+      {id:'comm_l1',s:'Listens and responds appropriately when spoken to by staff',d:'Does not reliably listen or respond when spoken to by staff'},
+      {id:'comm_l2',s:'Makes and maintains appropriate eye contact with staff and peers',d:'Poor or very inconsistent eye contact — significantly atypical for age'},
+      {id:'comm_l3',s:'Responds reliably when name called by familiar staff',d:'Does not reliably respond when name is called — inconsistent or delayed'},
+      {id:'comm_l4',s:'Follows verbal instructions reliably in school',d:'Does not follow instructions reliably — needs constant repeating'},
+      {id:'comm_l5',s:'Follows multi-step instructions in school (two or more steps)',d:'Cannot follow multi-step instructions — one step at a time needed'},
+      {id:'comm_l6',s:'Copes with noisy or busy school environments (hall, playground)',d:'Very distressed or distracted by noisy or busy school environments'},
+    ],n:'n_comm_lst'},
+    {id:'und',t:'3. Understanding During Learning',ps:[
+      {id:'comm_u1',s:'Understands age-appropriate vocabulary in lessons',d:'Does not understand age-appropriate vocabulary used in lessons'},
+      {id:'comm_u2',s:'Understands jokes and figurative language used in school',d:'Takes figurative language literally — confused by classroom idioms daily'},
+      {id:'comm_u3',s:'Reads facial expressions and body language appropriately',d:'Misreads facial expressions and body language of staff and peers'},
+      {id:'comm_u4',s:'Extracts meaning from spoken input in lessons',d:'Does not extract meaning — seems to hear but cannot process content'},
+      {id:'comm_u5',s:'Can identify key points from discussions and lessons',d:'Cannot identify key points from discussions, lessons or explanations'},
+      {id:'comm_u6',s:'Asks for clarification when unsure — does not bluff',d:'Consistently nods and pretends to understand rather than asking for help'},
+    ],n:'n_comm_und'},
+    {id:'soc',t:'4. Social Use of Language (Pragmatics)',ps:[
+      {id:'comm_p1',s:'Engages in and appears to enjoy talking with adults and peers',d:'Does not seek out or enjoy conversations with others in school'},
+      {id:'comm_p2',s:'Takes turns in conversations — listens as well as talks',d:'Does not take conversational turns — dominates or constantly interrupts'},
+      {id:'comm_p3',s:'Adapts communication style to different people and situations',d:'Does not adapt communication — same approach with everyone regardless'},
+      {id:'comm_p4',s:'Makes and maintains friendships with peers',d:'Significant difficulty making or keeping friendships in school'},
+      {id:'comm_p5',s:'Copes with jokes and gentle teasing from peers',d:'Cannot cope with teasing — extreme and disproportionate reactions'},
+      {id:'comm_p6',s:'Resolves minor disagreements calmly with peers',d:'Cannot resolve disagreements — rapidly escalates to conflict'},
+      {id:'comm_p7',s:"Can take other people's perspective in social situations",d:"Significant difficulty understanding others' perspectives"},
+    ],n:'n_comm_soc'},
+  ],
+  sem:[
+    {id:'emo',t:'1. Emotional Strengths and Difficulties',ps:[
+      {id:'sem_e1',s:'Approaches new tasks and changes with appropriate confidence for age',d:'Lacks confidence — very reluctant to try anything new or challenging in school'},
+      {id:'sem_e2',s:'Copes with unexpected changes without significant distress in school',d:'Significant distress with any changes or unexpected events in school'},
+      {id:'sem_e3',s:'Recovers from setbacks — shows resilience in school',d:'Easily overwhelmed by setbacks — gives up immediately, very hard to re-engage'},
+      {id:'sem_e4',s:'Self-regulates emotions when frustrated or overwhelmed in school',d:'Difficulty calming when frustrated — dysregulation is frequent in school'},
+      {id:'sem_e5',s:'Recognises and names their own feelings',d:'Cannot recognise or name their feelings — low emotional literacy observed'},
+      {id:'sem_e6',s:'Communicates feelings to trusted adults in school',d:'Bottles up then explodes — does not communicate emotional state to staff'},
+      {id:'sem_e7',s:'Uses some effective coping strategies for stress in school',d:'No effective coping strategies in school — shuts down or lashes out'},
+      {id:'sem_e8',s:'Handles correction and redirection without excessive distress',d:'Becomes very distressed when corrected — takes all feedback as personal attack'},
+      {id:'sem_e9',s:'Motivated and engaged with learning across the school day',d:'Very low motivation — avoids, refuses or completely passive across school day'},
+      {id:'sem_e10',s:'Manages transitions between activities and lessons calmly',d:'Significant distress with transitions between activities or lessons in school'},
+    ],n:'n_sem_emo'},
+    {id:'soc2',t:'2. Social Strengths and Difficulties',ps:[
+      {id:'sem_s1',s:"Recognises and responds to others' feelings in school",d:"Does not recognise or acknowledge others' feelings in school"},
+      {id:'sem_s2',s:'Shows empathy and responds with care when others are upset',d:'Does not show empathy or respond appropriately when others are upset'},
+      {id:'sem_s3',s:'Resolves conflicts constructively in school — uses words not actions',d:'Cannot resolve conflicts in school — quickly becomes physical or severely distressed'},
+      {id:'sem_s4',s:'Works cooperatively in groups during lessons',d:'Cannot cooperate in groups — controls, disrupts or avoids group tasks'},
+      {id:'sem_s5',s:'Has a sense of belonging with peers in school',d:'Often isolated or excluded — consistently left out by peers in school'},
+      {id:'sem_s6',s:'Seeks out social interaction with peers in school',d:'Actively avoids social interaction in school — prefers to be completely alone'},
+      {id:'sem_s7',s:'Responds appropriately to banter and teasing from peers',d:'Extreme distress or aggression in response to any teasing in school'},
+      {id:'sem_s8',s:'Negotiates and compromises in group tasks in school',d:'Cannot compromise in school — insists on own way entirely or becomes distressed'},
+      {id:'sem_s9',s:'Takes turns in conversations and games in school',d:'Cannot take turns in school — talks over others or cannot wait for their turn'},
+    ],n:'n_sem_soc'},
+  ],
+  cog:[
+    {id:'att_grid',special:true},
+    {id:'subj',t:'1. Subject Strengths and Difficulties (as observed in school)',ps:[
+      {id:'cog_sub1',s:'Reading — decoding, fluency and comprehension broadly on track',d:'Reading — significant difficulties with decoding, fluency or comprehension'},
+      {id:'cog_sub2',s:'Writing — produces written work broadly as expected for year group',d:'Writing — significant difficulties with spelling, structure, stamina or punctuation'},
+      {id:'cog_sub3',s:'Maths — number, reasoning and problem-solving broadly on track',d:'Maths — significant difficulties with number facts, reasoning or problem-solving'},
+      {id:'cog_sub4',s:'Spelling — retaining patterns and rules broadly as expected',d:'Spelling — very poor retention of patterns or rules compared to peers'},
+      {id:'cog_sub5',s:'Handwriting — legible, comfortable and age-appropriate',d:'Handwriting — illegible, very fatiguing or significantly slow for age'},
+      {id:'cog_sub6',s:'Creative subjects (art, music, drama) — engages and produces work',d:'Creative subjects — avoids or cannot produce work in creative contexts'},
+    ],n:'n_cog_subj'},
+    {id:'lb',t:'2. Learning Behaviours',ps:[
+      {id:'cog_lb1',s:'Shows curiosity and genuine interest in learning across subjects',d:'Not engaged with learning — very difficult to motivate in school'},
+      {id:'cog_lb2',s:'Persists when stuck on a task — keeps trying',d:'Gives up immediately when stuck — very low task persistence in every lesson'},
+      {id:'cog_lb3',s:'Responds well to challenge — willing to have a go',d:'Refuses all challenging tasks — avoids anything beyond comfort level'},
+      {id:'cog_lb4',s:'Accepts and acts on feedback from staff',d:'Very upset or defensive when given any feedback by staff'},
+      {id:'cog_lb5',s:'Resilient — bounces back from mistakes in learning',d:'Overwhelmed or devastated by mistakes — cannot continue after any error'},
+    ],n:'n_cog_lb'},
+    {id:'indep',t:'3. Independence and Organisation',ps:[
+      {id:'cog_i1',s:'Can start tasks independently without adult prompting each time',d:'Needs adult prompting to start every single task across the school day'},
+      {id:'cog_i2',s:'Follows instructions reliably without constant repetition from staff',d:'Instructions do not hold — needs constant repetition from staff all day'},
+      {id:'cog_i3',s:'Organises school belongings reasonably well',d:'Consistently loses or forgets equipment — extremely disorganised in school'},
+      {id:'cog_i4',s:'Sustains work without constant adult checking or supervision',d:'Cannot remain on task without constant adult checking — every lesson'},
+      {id:'cog_i5',s:'Completes and returns homework tasks independently',d:'Consistently fails to attempt or return homework'},
+    ],n:'n_cog_indep'},
+    {id:'attn',t:'4. Attention, Memory and Flexibility',ps:[
+      {id:'cog_a1',s:'Sustains focus on tasks in class for an appropriate time for age',d:'Cannot sustain focus — very easily distracted within minutes of starting'},
+      {id:'cog_a2',s:'Returns to task after a distraction without adult prompting',d:'Cannot return to task once distracted — needs adult reset every time'},
+      {id:'cog_a3',s:'Demonstrates learning from previous lessons',d:'Very poor recall across sessions — learning does not carry over'},
+      {id:'cog_a4',s:'Adapts to routine changes in school without significant distress',d:'Significant distress at any changes to routine — even minor variations'},
+      {id:'cog_a5',s:'Shows flexible thinking — can try different approaches in learning',d:'Rigid thinking — insists on one approach, cannot adapt when it fails'},
+    ],n:'n_cog_attn'},
+    {id:'semhl',t:'5. Social and Emotional Management During Learning',ps:[
+      {id:'cog_se1',s:'Works well with peers during group and paired tasks',d:'Arguments or complete avoidance of any peer interaction during learning'},
+      {id:'cog_se2',s:'Communicates with adults appropriately and independently in school',d:'Over-reliance on adult reassurance — cannot function without constant adult input'},
+      {id:'cog_se3',s:'Manages frustration during learning tasks without significant outbursts',d:'Outbursts or shutdowns during learning when frustrated — regular occurrence'},
+      {id:'cog_se4',s:'Participates in group and whole-class learning activities',d:'Avoids or is excluded from group learning — cannot access this in school'},
+    ],n:'n_cog_semhl'},
+    {id:'strat',t:'6. What Helps and What Does Not Help in School',ps:[
+      {id:'cog_str1',s:'Visual schedules and timetables are effective in school',d:'Visual supports have not been effective for this child'},
+      {id:'cog_str2',s:'Step-by-step instructions are effective',d:'Multiple verbal instructions at once are ineffective'},
+      {id:'cog_str3',s:'Movement breaks improve focus and regulation',d:'Extended periods of sitting make learning significantly harder'},
+      {id:'cog_str4',s:'1:1 adult support is effective for this child',d:'Whole-class or large-group instruction is not effective for this child'},
+      {id:'cog_str5',s:"A calm, quiet workspace supports learning",d:"Noisy or busy environments significantly hinder this child's learning"},
+      {id:'cog_str6',s:'Technology support (tablet, laptop, apps) is effective',d:'Paper-only tasks are a significant barrier to output'},
+      {id:'cog_str7',s:'Clear, predictable routines are very beneficial',d:'Unstructured time (lunch, break, transitions) is very difficult to manage'},
+    ],n:'n_cog_strat'},
+  ],
+};
+
+const OUTS={
+  phy:[
+    {id:'o_phy_h',l:'Health outcome — After 12 months, the child will be able to better:',ph:'e.g., manage their inhaler independently, attend more days without health-related absence'},
+    {id:'o_phy_s',l:'Sensory outcome — After 12 months, the child will be able to better:',ph:'e.g., tolerate wearing school uniform without daily distress, use ear defenders independently'},
+    {id:'o_phy_p',l:'Physical skills outcome — After 12 months, the child will be able to better:',ph:'e.g., write for 10 minutes without hand pain, change for PE with minimal adult support'},
+    {id:'o_phy_sf',l:'Safety outcome — After 12 months, the child will be able to better:',ph:'e.g., respond to verbal stop reliably, remain with the group on school trips'},
+  ],
+  com:[
+    {id:'o_com_sp',l:'Speaking outcome — After 12 months, the child will be able to better:',ph:'e.g., ask an adult for help without prompting, initiate a conversation with a peer'},
+    {id:'o_com_ls',l:'Listening outcome — After 12 months, the child will be able to better:',ph:'e.g., follow a two-step instruction without repetition, respond when name called first time'},
+    {id:'o_com_un',l:'Understanding outcome — After 12 months, the child will be able to better:',ph:'e.g., ask for clarification rather than bluffing, understand common classroom idioms'},
+    {id:'o_com_sc',l:'Social communication outcome — After 12 months, the child will be able to better:',ph:'e.g., take turns in a conversation with a peer, resolve a disagreement without escalation'},
+  ],
+  sem:[
+    {id:'o_sem_em',l:'Emotional skills outcome — After 12 months, the child will be able to better:',ph:'e.g., use a breathing strategy when starting to feel frustrated, name at least three feelings'},
+    {id:'o_sem_sc',l:'Social skills outcome — After 12 months, the child will be able to better:',ph:'e.g., play cooperatively with peers for 10 minutes, seek adult support before crisis point'},
+  ],
+  cog:[
+    {id:'o_cog_ac',l:'Academic/learning outcome — After 12 months, the child will be able to better:',ph:'e.g., attempt a short writing task independently, recall key learning from the previous lesson'},
+    {id:'o_cog_in',l:'Independence outcome — After 12 months, the child will be able to better:',ph:'e.g., start a task without adult prompting, arrive with correct equipment three days a week'},
+    {id:'o_cog_at',l:'Attention/memory outcome — After 12 months, the child will be able to better:',ph:'e.g., stay on task for 10 minutes without adult check-in, return to work after a distraction'},
+  ],
+};
+
+let ST={phase:'intro',si:0,d:{}};
+
+function lST(){try{const s=localStorage.getItem(SK);if(s){const p=JSON.parse(s);ST.d=p.d||{};ST.si=p.si||0;return true;}}catch(e){}return false;}
+function sST(){try{localStorage.setItem(SK,JSON.stringify({d:ST.d,si:ST.si,sv:new Date().toISOString()}));}catch(e){}}
+function hSaved(){try{const s=JSON.parse(localStorage.getItem(SK));return s&&s.d&&Object.keys(s.d).length>0;}catch(e){return false;}}
+function sName(){try{const s=JSON.parse(localStorage.getItem(SK));return(s&&s.d&&s.d.child_forename)||'';}catch(e){return'';}}
+function sTime(){try{const s=JSON.parse(localStorage.getItem(SK));if(s&&s.sv)return new Date(s.sv).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){}return'';}
+
+let _st=null;
+function dbSave(){clearTimeout(_st);_st=setTimeout(()=>{sST();fSave();},700);}
+function fSave(){const b=document.getElementById('svb');if(!b)return;b.classList.remove('hidden');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.add('hidden'),2000);}
+
+function sv(k,v){ST.d[k]=v;dbSave();}
+function gv(k,def=''){return ST.d[k]!==undefined?ST.d[k]:def;}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function render(){
+  const a=document.getElementById('app');
+  if(ST.phase==='intro'){a.innerHTML=rIntro();bIntro();return;}
+  if(ST.phase==='done'){a.innerHTML=rDone();bDone();return;}
+  a.innerHTML=rForm();bForm();window.scrollTo(0,0);
+}
+
+function rIntro(){
+  const hs=hSaved(),nm=sName(),tm=sTime();
+  return`<div class="iw"><div class="ic">
+  <h2>EP Teacher Questionnaire</h2>
+  <div class="st">Primary School &mdash; KS1 &amp; KS2 &nbsp;|&nbsp; Teacher &amp; Key Worker Version &nbsp;|&nbsp; &copy; 2026 POPS</div>
+  <p style="font-size:14px;color:#4a5568;margin-bottom:4px">This questionnaire helps the Educational Psychologist gather professional evidence from school before the assessment. Please be as specific and evidence-based as possible &mdash; your observations are essential to the EP report.</p>
+  <div class="infobox"><strong>How to use this questionnaire</strong>
+  <p>Work through each section using the tabs. Your answers are <strong>saved automatically</strong> as you type &mdash; you do not need to finish in one sitting.</p>
+  <p>To return later, open <strong>this same page in the same browser on the same device</strong> and tap <strong>"Continue where I left off"</strong>.</p>
+  <p>When finished, tap <strong>"Finish &mdash; Send to EP"</strong>. You can then open a pre-filled email directly to the EP service or copy the report to your clipboard.</p></div>
+  ${hs?`<div class="resbox"><strong>Saved progress found</strong><p>${nm?`Child: <strong>${nm}</strong><br>`:''}Last saved: ${tm}</p></div>
+  <button class="btn btp" id="br">Continue where I left off &rarr;</button>
+  <button class="btn bts" id="bn2">Start fresh (clears all saved answers)</button>`
+  :`<button class="btn btp" id="bs">Begin Questionnaire &rarr;</button>`}
+  </div></div>`;
+}
+function bIntro(){
+  const r=document.getElementById('br'),n=document.getElementById('bn2'),s=document.getElementById('bs');
+  if(r)r.onclick=()=>{lST();ST.phase='form';render();};
+  if(n)n.onclick=()=>{if(confirm('Erase all saved answers and start again?')){localStorage.removeItem(SK);ST={phase:'form',si:0,d:{}};render();}};
+  if(s)s.onclick=()=>{ST.phase='form';render();};
+}
+
+function rForm(){
+  const sec=SECS[ST.si];
+  const pct=Math.round(ST.si/(SECS.length-1)*100);
+  return`<header class="hdr">
+  <div><h1>EP Questionnaire &mdash; KS1 &amp; KS2 Teacher Version</h1><div class="sub">Teacher &amp; Setting Contribution &middot; &copy; 2026 POPS</div></div>
+  <span class="pct">${pct}%</span>
+  </header>
+  <div id="svb" class="sv-bar hidden">&#10003; Progress saved automatically</div>
+  <nav class="snav">${SECS.map((s,i)=>`<button class="npill${i===ST.si?' act':i<ST.si?' vis':''}" data-i="${i}">${s.i} ${s.t}</button>`).join('')}</nav>
+  <div class="fw" id="fw">
+    ${rSec(sec)}
+    <div class="nbs">
+      ${ST.si>0?'<button class="btn bts" id="bb">&larr; Back</button>':''}
+      ${ST.si<SECS.length-1?'<button class="btn btp" id="bn">Save &amp; Continue &rarr;</button>':'<button class="btn btf" id="bf">Finish &mdash; Send to EP &#10003;</button>'}
+    </div>
+  </div>`;
+}
+
+function rSec(sec){
+  if(sec.id==='det')return rDet();
+  if(sec.id==='bg')return rBg();
+  if(sec.id==='att')return rAtt();
+  if(sec.id==='sup')return rSup();
+  if(sec.id==='pri')return rPri();
+  if(sec.id==='phy')return rTick('phy','A: Physical & Sensory','🏃','Tick all items that apply based on your direct observations in school. When you tick a <span style="color:var(--red);font-weight:600">difficulty</span>, two boxes will appear asking about how it presents in school and current strategies in place.');
+  if(sec.id==='com')return rTick('com','B: Communication & Interaction','💬','Based on your direct observations in school. When you tick a <span style="color:var(--red);font-weight:600">difficulty</span>, two boxes will appear.');
+  if(sec.id==='sem')return rTick('sem','C: Social, Emotional & Mental Health','❤️','Based on your direct observations in school. When you tick a <span style="color:var(--red);font-weight:600">difficulty</span>, two boxes will appear.');
+  if(sec.id==='cog')return rTick('cog','D: Cognition & Learning (KS1 & KS2)','🧠','Based on your direct observations and assessments. When you tick a <span style="color:var(--red);font-weight:600">difficulty</span>, two boxes will appear.');
+  if(sec.id==='cv')return rCV();
+  if(sec.id==='tv')return rTV();
+  return'';
+}
+
+function rDet(){
+  return`<div class="sh"><span class="sbadge">1. Setting Details</span><h2>🏫 Child &amp; School Details</h2><p>Please complete all details below. These will appear at the top of the EP's report.</p></div>
+  <div class="card"><div class="fr"><div><label>Child's Surname</label><input type="text" id="fi_child_surname" value="${esc(gv('child_surname'))}" placeholder="Surname"></div>
+  <div><label>Child's Forename(s)</label><input type="text" id="fi_child_forename" value="${esc(gv('child_forename'))}" placeholder="Forename"></div></div></div>
+  <div class="card"><div class="fr"><div><label>Date of Birth</label><input type="text" id="fi_dob" value="${esc(gv('dob'))}" placeholder="DD/MM/YYYY"></div>
+  <div><label>Year Group</label><input type="text" id="fi_year_group" value="${esc(gv('year_group'))}" placeholder="e.g. Year 3"></div></div></div>
+  <div class="card"><label>School Name</label><input type="text" id="fi_school" value="${esc(gv('school'))}" placeholder="School name"></div>
+  <div class="card"><div class="fr">
+  <div><label>Class Teacher completing this</label><input type="text" id="fi_your_name" value="${esc(gv('your_name'))}" placeholder="Full name"></div>
+  <div><label>Job Role</label><input type="text" id="fi_role" value="${esc(gv('role'))}" placeholder="e.g. Class Teacher, SENCO, TA"></div></div></div>
+  <div class="card"><div class="fr">
+  <div><label>SENCO Name</label><input type="text" id="fi_senco" value="${esc(gv('senco'))}" placeholder="SENCO full name"></div>
+  <div><label>Date form completed</label><input type="text" id="fi_form_date" value="${esc(gv('form_date'))}" placeholder="DD/MM/YYYY"></div></div></div>
+  <div class="card"><div class="fr">
+  <div><label>School Email Address</label><input type="email" id="fi_setting_email" value="${esc(gv('setting_email'))}" placeholder="school@example.com"></div>
+  <div><label>School Phone Number</label><input type="tel" id="fi_setting_phone" value="${esc(gv('setting_phone'))}" placeholder="Phone number"></div></div></div>
+  <div class="card"><div class="fr">
+  <div><label>Gender</label><select id="fi_gender"><option value="">Select...</option>${['Boy','Girl','Non-binary','Prefer not to say','Other'].map(o=>`<option value="${o}"${gv('gender')===o?' selected':''}>${o}</option>`).join('')}</select></div>
+  <div><label>Home Language(s)</label><input type="text" id="fi_home_language" value="${esc(gv('home_language'))}" placeholder="e.g. English, Polish"></div></div></div>
+  <div class="card"><div class="fr">
+  <div><label>How long has the child been at this school?</label><input type="text" id="fi_time_in_setting" value="${esc(gv('time_in_setting'))}" placeholder="e.g. since September 2021, 3 years"></div>
+  <div><label>FSM / Pupil Premium status</label><select id="fi_pp"><option value="">Select...</option>${['Yes — Pupil Premium','Yes — FSM','Yes — both PP and FSM','No','Not known'].map(o=>`<option value="${o}"${gv('pp')===o?' selected':''}>${o}</option>`).join('')}</select></div></div></div>`;
+}
+
+function rBg(){
+  const yno=['Yes','No','Not sure'];const yna=['Yes','No','Not applicable'];
+  return`<div class="sh"><span class="sbadge">2. Background &amp; Context</span><h2>📋 Background Information</h2><p>Include only information formally shared with the school by parents or other professionals.</p></div>
+  <div class="card"><label>Confirmed or suspected diagnoses?</label><div class="hint">Tick all that apply. Add anything not listed.</div>
+  <div class="cg">${['ADHD','Autism (ASD)','Dyslexia','Dyscalculia','Dyspraxia / DCD','Anxiety disorder','Epilepsy','Hearing impairment','Visual impairment','Speech & Language disorder','Global developmental delay','Other / not yet diagnosed'].map(o=>{const k='dx_'+o.replace(/\W/g,'_').toLowerCase();return`<label class="co${gv(k)?' sel':''}"><input type="checkbox" id="c_${k}"${gv(k)?' checked':''}>${o}</label>`;}).join('')}</div>
+  <div style="margin-top:10px"><label style="font-size:13px;color:var(--mid)">Other / additional:</label><input type="text" id="fi_dx_other" value="${esc(gv('dx_other'))}" placeholder="e.g., type 1 diabetes, selective mutism"></div></div>
+  <div class="card"><label>Has the child received support from health services?</label><div class="hint">Tick all that apply</div>
+  <div class="cg">${['Speech & Language Therapy','Occupational Therapy','Physiotherapy','CAMHS / Mental Health','Paediatrician','Community Nursing','Audiology','Ophthalmology','Educational Psychologist','Clinical Psychologist'].map(o=>{const k='hs_'+o.replace(/\W/g,'_').toLowerCase().slice(0,18);return`<label class="co${gv(k)?' sel':''}"><input type="checkbox" id="c_${k}"${gv(k)?' checked':''}>${o}</label>`;}).join('')}</div>
+  <div style="margin-top:10px"><label style="font-size:13px;color:var(--mid)">Other services:</label><input type="text" id="fi_hs_other" value="${esc(gv('hs_other'))}" placeholder="e.g., school nurse, Early Help worker, private SALT"></div></div>
+  <div class="card"><label>Are any medical investigations or referrals currently ongoing?</label>
+  <div class="rg rg-inline">${yno.map(o=>`<label class="ro${gv('bg_ong')===o?' sel':''}"><input type="radio" name="bg_ong" value="${o}"${gv('bg_ong')===o?' checked':''}>${o}</label>`).join('')}</div>
+  <div id="bg_ong_d" style="margin-top:10px;${gv('bg_ong')==='Yes'?'':'display:none'}"><textarea id="fi_bg_ong_detail" placeholder="Please describe what is currently ongoing...">${esc(gv('bg_ong_detail'))}</textarea></div></div>
+  <div class="card"><label>Is there anything known about the child's early development?</label><div class="hint">Only include what has been shared with the school formally</div>
+  <textarea id="fi_bg_dev" placeholder="e.g., parents report late milestones, early SALT involvement, premature birth...">${esc(gv('bg_dev'))}</textarea></div>
+  <div class="card"><label>Is the child or family involved with social care or Early Help?</label>
+  <div class="rg rg-inline">${yna.map(o=>`<label class="ro${gv('bg_sc')===o?' sel':''}"><input type="radio" name="bg_sc" value="${o}"${gv('bg_sc')===o?' checked':''}>${o}</label>`).join('')}</div>
+  <div id="bg_sc_d" style="margin-top:10px;${gv('bg_sc')==='Yes'?'':'display:none'}"><input type="text" id="fi_bg_sc_detail" value="${esc(gv('bg_sc_detail'))}" placeholder="e.g., Child in Need plan, Early Help worker, LAC"></div></div>
+  <div class="card"><label>Which schools or settings has the child previously attended?</label>
+  <textarea id="fi_bg_schls" placeholder="e.g., Sunny Days Nursery 2019-2021, joined this school September 2021...">${esc(gv('bg_schls'))}</textarea></div>
+  <div class="card"><label>Are there any cultural, family or contextual factors the EP should be aware of?</label><div class="hint">e.g., recently arrived from abroad, EAL, bereavement, significant changes in circumstances</div>
+  <textarea id="fi_bg_ctx" placeholder="e.g., family moved from Poland in 2022, English is a second language...">${esc(gv('bg_ctx'))}</textarea></div>`;
+}
+
+function rAtt(){
+  const pct=parseFloat(gv('att_pct'))||0;
+  let barClass='';
+  if(pct<90&&pct>0)barClass=' amber';
+  if(pct<80&&pct>0)barClass=' red';
+  const barW=Math.min(pct,100);
+  return`<div class="sh"><span class="sbadge">3. Attendance</span><h2>📅 Attendance Record</h2><p>Attendance context is essential for the EP. Please complete from school records.</p></div>
+  <div class="teach-note">📊 <strong>Why attendance matters to the EP:</strong> Persistent absence (below 90%) significantly affects learning and development. Patterns of absence help the EP understand context, impact on progress and any anxiety indicators. Below 80% is severe absence.</div>
+  <div class="card"><div class="fr3">
+  <div><label>Sessions possible (this year)</label><input type="number" id="fi_att_possible" value="${esc(gv('att_possible'))}" placeholder="e.g. 340" min="0"></div>
+  <div><label>Sessions attended (this year)</label><input type="number" id="fi_att_attended" value="${esc(gv('att_attended'))}" placeholder="e.g. 290" min="0"></div>
+  <div><label>Attendance % (this year)</label><input type="number" id="fi_att_pct" value="${esc(gv('att_pct'))}" placeholder="e.g. 85" min="0" max="100"></div></div>
+  <div class="attbar-bg"><div class="attbar${barClass}" style="width:${barW}%"></div></div>
+  <div class="attlabel">${pct>0?pct+'% attendance':''} ${pct>0&&pct<80?'&#9888; Severely absent':pct>0&&pct<90?'&#9888; Persistently absent':pct>=90?'&#10003; Broadly on track':''}</div>
+  </div>
+  <div class="card"><label>Attendance last academic year (if known)</label>
+  <input type="text" id="fi_att_lastyear" value="${esc(gv('att_lastyear'))}" placeholder="e.g., 87% last year — has declined this year"></div>
+  <div class="card"><label>Authorised absences</label><div class="hint">Total sessions and reasons</div>
+  <textarea id="fi_att_auth" placeholder="e.g., 24 sessions — medical appointments, recurrent illness...">${esc(gv('att_auth'))}</textarea></div>
+  <div class="card"><label>Unauthorised absences</label><div class="hint">Total and any known reasons</div>
+  <textarea id="fi_att_unauth" placeholder="e.g., 18 sessions — no reason given, frequent Monday absences...">${esc(gv('att_unauth'))}</textarea></div>
+  <div class="card"><label>Are there patterns to the absences?</label>
+  <div class="hint">e.g., specific days of week, before or after holidays, linked to specific lessons or subjects</div>
+  <textarea id="fi_att_pattern" placeholder="e.g., absent almost every Monday; absences increase before SATs or tests; frequently absent on swimming days...">${esc(gv('att_pattern'))}</textarea></div>
+  <div class="card"><label>Has attendance changed over time?</label>
+  <textarea id="fi_att_change" placeholder="e.g., attendance was 94% in Year 2 and has declined every year since; significant deterioration this academic year since class change...">${esc(gv('att_change'))}</textarea></div>
+  <div class="card"><label>Is there a known reason for poor attendance?</label>
+  <textarea id="fi_att_reason" placeholder="e.g., recurrent infections, significant school-based anxiety, EHWB difficulties, family circumstances...">${esc(gv('att_reason'))}</textarea></div>
+  <div class="card"><label>What is the impact of absences on the child's learning and relationships in school?</label>
+  <textarea id="fi_att_impact" placeholder="e.g., child loses all routines and takes several days to settle on return; peer relationships significantly affected; gaps in learning are compounding...">${esc(gv('att_impact'))}</textarea></div>
+  <div class="card"><label>Has school made any formal attendance referrals or interventions?</label>
+  <textarea id="fi_att_action" placeholder="e.g., attendance team involved, Early Help referral made, parental meetings held, penalty notice considered...">${esc(gv('att_action'))}</textarea></div>`;
+}
+
+function rSup(){
+  return`<div class="sh"><span class="sbadge">4. Support in Place</span><h2>🤝 Current Support in School</h2><p>Please describe all support currently in place. The EP needs a full picture of what has been tried and the impact it has had.</p></div>
+  <div class="teach-note">📋 <strong>Be specific:</strong> Describe the type, frequency and nature of each support. Note what has worked and what has not &mdash; this is as valuable to the EP as the list of what is in place.</div>
+  <div class="card"><label>Does the child have an Education, Health and Care Plan (EHCP)?</label>
+  <div class="rg rg-inline">${['Yes — current EHCP','Yes — pending / in process','No — but applied for','No'].map(o=>`<label class="ro${gv('ehcp')===o?' sel':''}" style="flex:0 0 auto;width:auto"><input type="radio" name="ehcp" value="${o}"${gv('ehcp')===o?' checked':''}>${o}</label>`).join('')}</div></div>
+  <div class="card"><label>Does the child have a SEND Support Plan / Individual Provision Map?</label>
+  <div class="rg rg-inline">${['Yes','No','In development'].map(o=>`<label class="ro${gv('iep')===o?' sel':''}" style="flex:0 0 auto;width:auto"><input type="radio" name="iep" value="${o}"${gv('iep')===o?' checked':''}>${o}</label>`).join('')}</div>
+  <div id="iep_d" style="margin-top:10px;${gv('iep')==='Yes'?'':'display:none'}">
+  <textarea id="fi_iep_detail" placeholder="Briefly describe current targets and most recent review date...">${esc(gv('iep_detail'))}</textarea></div></div>
+  <div class="card"><label>Teaching assistant / adult support in class</label><div class="hint">Describe who, how many hours, and in what context</div>
+  <textarea id="fi_sup_ta" placeholder="e.g., 1:1 TA for 15 hours per week; TA supports literacy and numeracy sessions and acts as co-regulator during transitions...">${esc(gv('sup_ta'))}</textarea></div>
+  <div class="card"><label>Interventions and programmes in place</label><div class="hint">e.g., phonics intervention, maths catch-up, ELSA, social skills group, nurture group</div>
+  <textarea id="fi_sup_int" placeholder="e.g., Read Write Inc. daily, ELSA weekly (emotional literacy), lunchtime social skills group with ELSA support...">${esc(gv('sup_int'))}</textarea></div>
+  <div class="card"><label>Specialist advisory teacher input</label>
+  <textarea id="fi_sup_sat" placeholder="e.g., ASD advisory teacher visited twice this term and recommended low-arousal environment and visual task cards...">${esc(gv('sup_sat'))}</textarea></div>
+  <div class="card"><label>Speech &amp; Language Therapy (SALT) input</label>
+  <textarea id="fi_sup_salt" placeholder="e.g., SALT visits half-termly; school programme of vocabulary building implemented by TA daily for 15 minutes...">${esc(gv('sup_salt'))}</textarea></div>
+  <div class="card"><label>Occupational Therapy (OT) input</label>
+  <textarea id="fi_sup_ot" placeholder="e.g., OT handwriting programme in place 3x weekly; movement breaks every 45 minutes; fidget tools at workstation...">${esc(gv('sup_ot'))}</textarea></div>
+  <div class="card"><label>CAMHS or mental health support</label>
+  <textarea id="fi_sup_camhs" placeholder="e.g., CAMHS involvement — anxiety-focused CBT being offered; school counsellor sees child weekly; SEMH team involved...">${esc(gv('sup_camhs'))}</textarea></div>
+  <div class="card"><label>Any other external professional involvement</label>
+  <textarea id="fi_sup_ext" placeholder="e.g., educational psychologist previous assessment, outreach from special school, ADHD support worker, school nurse...">${esc(gv('sup_ext'))}</textarea></div>
+  <div class="card"><label>Environmental adaptations in school</label>
+  <textarea id="fi_sup_env" placeholder="e.g., visual timetable on desk, ear defenders available, workstation with reduced visual clutter, calm corner in classroom, flexible seating...">${esc(gv('sup_env'))}</textarea></div>
+  <div class="card"><label>Behaviour, regulation and pastoral strategies in use</label>
+  <textarea id="fi_sup_beh" placeholder="e.g., Zones of Regulation displayed and used, co-regulation approach, individual behaviour plan, daily check-in/check-out, restorative approaches...">${esc(gv('sup_beh'))}</textarea></div>
+  <div class="card"><label>Curriculum adaptations and access arrangements</label>
+  <textarea id="fi_sup_curr" placeholder="e.g., laptop/tablet for written output, word banks, writing frames, extra time in assessments, modified tasks, scribe for extended writing...">${esc(gv('sup_curr'))}</textarea></div>
+  <div class="card"><label>What has worked well and had the most positive impact?</label>
+  <textarea id="fi_sup_worked" placeholder="e.g., 1:1 ELSA sessions have reduced meltdowns; visual timetable has significantly helped with transition anxiety; SALT programme improved requesting...">${esc(gv('sup_worked'))}</textarea></div>
+  <div class="card"><label>What has not worked or had limited impact?</label>
+  <textarea id="fi_sup_notworked" placeholder="e.g., reward charts have no effect; social skills group did not generalise to playground; Reading Recovery not progressing after 12 weeks...">${esc(gv('sup_notworked'))}</textarea></div>
+  <div class="card"><label>What does this child need that the school cannot currently provide without additional funding or specialist support?</label>
+  <textarea id="fi_sup_gaps" placeholder="e.g., 1:1 specialist SALT beyond what can be funded; specialist school placement; intensive OT programme; daily specialist behavioural support...">${esc(gv('sup_gaps'))}</textarea></div>`;
+}
+
+function rPri(){
+  const areas=[
+    {id:'pr_cog',l:'Cognition and Learning — e.g., reading, writing, maths, memory, concentration'},
+    {id:'pr_com',l:'Communication and Interaction — e.g., speech, listening, understanding, friendships'},
+    {id:'pr_sem',l:'Social, Emotional and Mental Health — e.g., anxiety, regulation, behaviour, wellbeing'},
+    {id:'pr_phy',l:'Physical and Sensory — e.g., coordination, sensory processing, fine motor skills'},
+    {id:'pr_hlt',l:'Health — e.g., medical conditions affecting school life and learning'},
+  ];
+  return`<div class="sh"><span class="sbadge">5. Main Concerns</span><h2>⭐ What are your main professional concerns for this child?</h2>
+  <p>Tick all areas of concern and number them in priority order (1 = most significant in your professional view). This helps the EP prioritise their assessment.</p></div>
+  <div class="prt">${areas.map(a=>`<div class="prr">
+  <input type="checkbox" id="c_${a.id}"${gv(a.id)?' checked':''}>
+  <label class="prrl" for="c_${a.id}">${a.l}</label>
+  <div class="prrs">Priority: <select id="s_${a.id}"><option value="">—</option>${[1,2,3,4,5].map(n=>`<option value="${n}"${gv(a.id+'_p')==n?' selected':''}>${n}</option>`).join('')}</select></div>
+  </div>`).join('')}</div>
+  ${qb('pr_other','Any other professional concern not listed above?','e.g., school refusal, persistent toileting issues, extremely restricted eating affecting school functioning')}`;
+}
+
+function rTick(sec,title,icon,desc){
+  const subs=TDATA[sec];
+  const secLetter=title.split(':')[0];
+  let html=`<div class="sh"><span class="sbadge">Section ${secLetter}</span><h2>${icon} ${title.split(': ')[1]||title}</h2><p>${desc}</p></div>
+  <div class="sinote">&#10003; <strong>Left side (green)</strong> = observed strengths in school &nbsp;|&nbsp; &#9888; <strong>Right side (red)</strong> = observed difficulties in school. Base your answers on direct observation &mdash; tick as many as apply on both sides.</div>`;
+  subs.forEach(sub=>{
+    if(sub.special){html+=rAttGrid();return;}
+    html+=`<div class="tsec">
+    <div class="tttl">${sub.t}</div>
+    <div class="tchdr"><span class="shdr">&#10003; Strengths &mdash; Observed in School</span><span class="dhdr">&#9888; Difficulties &mdash; Observed in School</span></div>
+    <div class="tbody">
+      <div class="tcol sc">${sub.ps.map(p=>`<label class="ti"><input type="checkbox" id="c_${p.id}_s"${gv(p.id+'_s')?' checked':''}><span>${p.s}</span></label>`).join('')}</div>
+      <div class="tcol dc">${sub.ps.map(p=>`<div>
+        <label class="ti"><input type="checkbox" id="c_${p.id}_d"${gv(p.id+'_d')?' checked':''}><span>${p.d}</span></label>
+        ${rDex(p.id)}
+      </div>`).join('')}</div>
+    </div>
+    <div class="tnotes"><label>Additional notes for this section &mdash; include specific examples where possible:</label>
+    <textarea id="fi_${sub.n}" placeholder="Add any further observations or examples that would help the EP understand this child's needs...">${esc(gv(sub.n))}</textarea></div>
+    </div>`;
+  });
+  html+=rOuts(sec);
+  return html;
+}
+
+function rDex(pid){
+  const hkey=pid+'_d';
+  const hints=DH[hkey]||['e.g., describe how this difficulty presents specifically in your school','e.g., describe current strategies in school and their impact'];
+  const open=gv(pid+'_d');
+  return`<div class="dex${open?' open':''}" id="dx_${pid}">
+  <div class="egrid">
+    <div><span class="dlbl">How does this present in school?</span>
+    <textarea id="fi_${pid}_imp" placeholder="${hints[0]}">${esc(gv(pid+'_imp'))}</textarea></div>
+    <div><span class="dlbl">Strategies/support currently in place &amp; impact?</span>
+    <textarea id="fi_${pid}_sup" placeholder="${hints[1]}">${esc(gv(pid+'_sup'))}</textarea></div>
+  </div></div>`;
+}
+
+function rOuts(sec){
+  const outs=OUTS[sec];if(!outs)return'';
+  return`<div class="obox"><h3>&#127919; Desired Outcomes (School View)</h3>
+  <p>After 12 months of support, what would you most like this child to be able to do? These help the EP set goals in the report. Complete the most relevant ones.</p>
+  ${outs.map(o=>`<div class="oi"><label>${o.l}</label><textarea id="fi_${o.id}" placeholder="${o.ph}">${esc(gv(o.id))}</textarea></div>`).join('')}
+  </div>`;
+}
+
+function rAttGrid(){
+  const subjs=['Reading','Writing','Maths','Science','Art / Music','History / Geog','PE / PSHCE'];
+  const lvls=[{v:'depth',l:'Greater depth'},{v:'age',l:'Age expected'},{v:'towards',l:'Working towards'},{v:'below',l:'Below expected'}];
+  return`<div class="tsec" style="margin-bottom:14px">
+  <div class="tttl">Overall Learning Level &mdash; Professional Assessment</div>
+  <div style="padding:14px 16px">
+    <label style="font-size:14px;font-weight:500;display:block;margin-bottom:8px">In your professional judgement, this child's overall attainment is:</label>
+    <div class="rg" style="flex-direction:row;flex-wrap:wrap;gap:8px">
+      ${['Above Average','Average','Below Average','Significantly Below Average'].map(o=>`<label class="ro${gv('ll')===o?' sel':''}" style="flex:0 0 auto;width:auto"><input type="radio" name="ll" value="${o}"${gv('ll')===o?' checked':''}>${o}</label>`).join('')}
+    </div>
+    <div style="margin-top:14px"><label style="font-size:14px;font-weight:500;display:block;margin-bottom:8px">In your professional view, the learning difficulties are best characterised as:</label>
+    <div class="rg">${[{v:'gen',l:'General learning difficulties across all areas'},{v:'spec',l:'Specific learning difficulties (e.g., Dyslexia, Dyscalculia)'},{v:'ofac',l:'Learning delays due to other factors (e.g., health, attendance, EAL, SEMH)'},{v:'uns',l:'Not yet clear — further assessment needed'}].map(o=>`<label class="ro${gv('lt')===o.v?' sel':''}"><input type="radio" name="lt" value="${o.v}"${gv('lt')===o.v?' checked':''}>${o.l}</label>`).join('')}</div></div>
+  </div></div>
+  <div class="tsec" style="margin-bottom:14px">
+  <div class="tttl">Subject Attainment <span style="font-weight:400;font-size:12px;color:var(--mid)">&mdash; based on teacher assessment and school data</span></div>
+  <div class="att-wrap"><table class="att-t">
+    <thead><tr><th>Subject</th>${lvls.map(l=>`<th>${l.l}</th>`).join('')}<th>Working at Year level</th></tr></thead>
+    <tbody>${subjs.map(s=>{const k='at_'+s.replace(/\W/g,'_').toLowerCase();const yr=k+'_y';return`<tr><td><strong>${s}</strong></td>${lvls.map(l=>`<td><input type="radio" name="${k}" value="${l.v}"${gv(k)===l.v?' checked':''}></td>`).join('')}<td><input type="text" class="yrin" id="fi_${yr}" value="${esc(gv(yr))}" placeholder="e.g. 1"></td></tr>`;}).join('')}
+    </tbody></table></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--border)">
+    <div><label style="font-size:13px;font-weight:500;color:var(--slate);display:block;margin-bottom:5px">Reading Age (from assessment)</label><input type="text" id="fi_ra" value="${esc(gv('ra'))}" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:14px;background:white" placeholder="e.g. 7:6"></div>
+    <div><label style="font-size:13px;font-weight:500;color:var(--slate);display:block;margin-bottom:5px">Maths Age (from assessment)</label><input type="text" id="fi_ma" value="${esc(gv('ma'))}" style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:14px;background:white" placeholder="e.g. 8:2"></div>
+  </div>
+  <div style="padding:12px 16px;background:var(--bg);border-top:1px solid var(--border)">
+  <label style="font-size:13px;font-weight:500;color:var(--slate);display:block;margin-bottom:6px">Standardised test scores (if available)</label>
+  <textarea id="fi_std_scores" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--navy);background:#fff;min-height:60px;resize:vertical" placeholder="e.g., NFER Reading SS 74 (April 2025); CAT4 Verbal 82, Quantitative 78, Non-verbal 91 (Sept 2024)">${esc(gv('std_scores'))}</textarea>
+  </div></div>`;
+}
+
+function rCV(){
+  return`<div class="sh"><span class="sbadge">6. Child's Voice</span><h2>🗣️ The Child's Experience &mdash; As Observed and Heard in School</h2>
+  <p>This section captures what you observe and what the child has communicated in school. Where the child has expressed a view directly, use their words. Where they have not, describe what you observe through their behaviour and responses.</p></div>
+  <div class="sinote">💡 <strong>For children who find it hard to express their views verbally:</strong> Think about what the child shows through their choices, where they go, what they engage with, what consistently produces a positive response, and what causes distress or avoidance in school.</div>
+  ${qb('cv_likes','What does the child say or show they enjoy most — in lessons and around school?','e.g., always runs to the reading corner, says I love PE, seeks out art activities, engaged and positive during maths')}
+  ${qb('cv_dislikes','What does the child say or show they dislike or find hard in school?','e.g., I hate writing — it hurts my hand; refuses all group work; visibly distressed during guided reading')}
+  ${qb('cv_school_feel','How does the child appear to feel about school?','e.g., arrives anxious every morning, settles within 20 minutes; tells staff I do not want to be here; appears happy in 1:1 but distressed in class')}
+  ${qb('cv_friends','What does the child say or show about friendships and peers in school?','e.g., Nobody wants to play with me; always plays alone at break; has one close friend in Year 4; seeks adult company only')}
+  ${qb('cv_proud','What is the child proud of or what do you observe as a strength they value?','e.g., very proud of their football knowledge; lights up when given a computer task; tells staff I am good at drawing')}
+  ${qb('cv_hard','In their own words or behaviour, what is the hardest thing for this child in school?','e.g., says I cannot do writing; runs out of class during literacy; puts head on desk during any extended task')}
+  ${qb('cv_help','What help does the child say they want or respond well to in school?','e.g., asks to sit at the front; responds best when given a warning before transitions; tells ELSA I just want someone to sit with me')}
+  ${qb('cv_future','What does the child say they want to do or be? What motivates them?','e.g., wants to be a vet; highly motivated by anything animal-related; disengages unless content connects to their interests')}`;
+}
+
+function rTV(){
+  return`<div class="sh"><span class="sbadge">7. Teacher Professional Views</span><h2>👩‍🏫 Your Professional Views &amp; Observations</h2>
+  <p>This is your professional contribution to the EP assessment. Please be as specific, evidence-based and honest as possible. The EP relies heavily on your detailed knowledge of this child in school.</p></div>
+  ${qb('tv_str',"What do you see as this child's greatest strengths and areas of progress in school?",'e.g., excellent visual memory, genuine warmth with younger children, progress in phonics has been notable this term')}
+  ${qb('tv_con','What are your biggest professional concerns about this child right now?','e.g., has made no measurable progress in writing in 18 months; self-harms when distressed; completely isolated at all social times')}
+  ${qb('tv_compare',"How does this child's attainment and development compare to peers of the same age?",'e.g., reading is approximately 2 years behind; maths is within age expectations; social and emotional development appears 3+ years behind peers')}
+  ${qb('tv_progress','What progress has the child made since joining the school or your class?','e.g., letter-sound knowledge has improved significantly; regulation has improved with ELSA support; social isolation has worsened this year')}
+  ${qb('tv_typical',"How does the child's presentation vary across the school day, week or term?",'e.g., significantly better in the morning — afternoons are very difficult; worse after weekends and holidays; more settled in 1:1 than any group')}
+  ${qb('tv_home',"How does the child's school presentation compare to what parents report at home?",'e.g., parents say child speaks in full sentences at home but is almost entirely mute in school; parents report no behaviour issues at home')}
+  ${qb('tv_triggers','What typically triggers distress, dysregulation or avoidance in school?','e.g., any writing task, transition between subjects, being corrected in front of peers, unexpected noise, supply teacher')}
+  ${qb('tv_strategies','What does the child respond well to in terms of strategies and adult approaches?','e.g., 1:1 pre-teaching before group tasks, visual task card, advance warning of all changes, low-demand starting activities, movement before literacy')}
+  ${qb('tv_concerns_send','In your professional view, what areas of SEND does this child present with and how significant are these?','e.g., in my professional view this child has significant SpLD in line with dyslexia alongside SEMH difficulties that are significantly impacting all areas of school life')}
+  ${qb('tv_next','What do you believe this child needs that the school cannot currently provide without additional funding or specialist support?','e.g., specialist dyslexia teaching 5 days a week; specialist SEMH provision; intensive 1:1 regulated therapeutic support throughout the school day')}
+  ${qb('tv_ehcp','Why does this child need an EHCP (if applicable) and what would it enable?','e.g., the child needs significantly exceed what can be funded from notional SEND budget; an EHCP would enable specialist provision that school cannot fund alone')}
+  ${qb('tv_ep','Is there anything else the EP must know before the assessment?','e.g., child presents very differently on a good day — please do not judge from a single observation; previous EP assessment 2 years ago was inconclusive')}
+  ${qb('tv_collab','How would you like to work with the EP and other professionals going forward?','e.g., joint observation would be very helpful; we would welcome a debrief meeting; we want to be actively involved in all recommendations and target-setting')}`;
+}
+
+function qb(id,q,hint){
+  return`<div class="qb"><div class="q">${q}</div>${hint?`<div class="qh">${hint}</div>`:''}<textarea id="fi_${id}" placeholder="Type your answer here...">${esc(gv(id))}</textarea></div>`;
+}
+
+function rDone(){
+  const epEmail=gv('ep_email','');
+  return`<div class="dw"><div class="dc">
+  <div style="font-size:52px;margin-bottom:14px">&#10003;</div>
+  <h2>Questionnaire complete &mdash; thank you!</h2>
+  <p>Enter the EP's email address below, then open a pre-filled email or copy the report to your clipboard.</p>
+  <div class="email-input">
+    <input type="email" id="ep_email_input" value="${esc(epEmail)}" placeholder="EP email address (e.g., ep@localauthority.gov.uk)">
+  </div>
+  <button class="btn bte" id="bmail">📧 Open Pre-filled Email to EP</button>
+  <button class="btn btp" id="bcp">📋 Copy Report to Clipboard</button>
+  <button class="btn bts" id="bbk">&larr; Go Back and Edit</button>
+  <div class="rpre" id="rp"></div>
+  <p style="font-size:12px;color:var(--mid);margin-top:10px">Your answers remain saved on this device. You can return and send again at any time.</p>
+  </div></div>`;
+}
+
+function bDone(){
+  const rep=bRep();
+  const rp=document.getElementById('rp');
+  if(rp)rp.textContent=rep;
+  document.getElementById('ep_email_input').addEventListener('input',function(){sv('ep_email',this.value);});
+  document.getElementById('bmail').onclick=()=>{
+    const btnEl=document.getElementById('bmail');
+    const email=document.getElementById('ep_email_input').value||'';
+    const child=(gv('child_forename')+' '+gv('child_surname')).trim();
+    const subject=encodeURIComponent('EP Teacher Questionnaire (KS1/KS2) — '+child);
+    navigator.clipboard.writeText(rep).then(()=>{
+      const link=document.createElement('a');
+      link.href='mailto:'+encodeURIComponent(email)+'?subject='+subject;
+      link.click();
+      btnEl.textContent='Report copied — paste into the email body (Ctrl+V / Cmd+V)';
+      btnEl.style.background='#27734a';
+      setTimeout(()=>{btnEl.textContent='📧 Open Pre-filled Email to EP';btnEl.style.background='';},6000);
+    }).catch(()=>{
+      const link=document.createElement('a');
+      link.href='mailto:'+encodeURIComponent(email)+'?subject='+subject;
+      link.click();
+      alert('Your email has opened. Please use the Copy Report button and paste the report into the email body.');
+    });
+  };
+  document.getElementById('bcp').onclick=()=>{
+    navigator.clipboard.writeText(rep).then(()=>{
+      document.getElementById('bcp').textContent='Copied!';
+      setTimeout(()=>{document.getElementById('bcp').textContent='📋 Copy Report to Clipboard';},3000);
+    }).catch(()=>{
+      if(rp){const r=document.createRange();r.selectNode(rp);window.getSelection().removeAllRanges();window.getSelection().addRange(r);}
+      alert('Long-press the text above and choose Copy.');
+    });
+  };
+  document.getElementById('bbk').onclick=()=>{ST.phase='form';ST.si=SECS.length-1;render();};
+}
+
+function bRep(){
+  const d=ST.d;
+  const g=k=>d[k]||'Not provided';
+  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  let r=`EP ASSESSMENT QUESTIONNAIRE — PRIMARY KS1 & KS2
+TEACHER / SCHOOL CONTRIBUTION
+Date completed: ${g('form_date')||today}
+© 2026 POPS
+
+══════════════════════════════════════
+SCHOOL & CHILD DETAILS
+══════════════════════════════════════
+Child's Name: ${g('child_forename')} ${g('child_surname')}
+Date of Birth: ${g('dob')}  |  Year Group: ${g('year_group')}
+School: ${g('school')}
+Gender: ${g('gender')}  |  Home Language(s): ${g('home_language')}
+Time at school: ${g('time_in_setting')}  |  FSM/PP: ${g('pp')}
+Completed by: ${g('your_name')} (${g('role')})
+SENCO: ${g('senco')}
+School Email: ${g('setting_email')}  |  School Phone: ${g('setting_phone')}
+
+══════════════════════════════════════
+BACKGROUND & CONTEXT
+══════════════════════════════════════
+Diagnoses/conditions: ${['ADHD','Autism (ASD)','Dyslexia','Dyscalculia','Dyspraxia / DCD','Anxiety disorder','Epilepsy','Hearing impairment','Visual impairment','Speech & Language disorder','Global developmental delay','Other / not yet diagnosed'].filter(o=>d['dx_'+o.replace(/\W/g,'_').toLowerCase()]).join(', ')||'None indicated'}${d.dx_other?' + '+d.dx_other:''}
+Health services received: ${['Speech & Language Therapy','Occupational Therapy','Physiotherapy','CAMHS / Mental Health','Paediatrician','Community Nursing','Audiology','Ophthalmology','Educational Psychologist','Clinical Psychologist'].filter(o=>d['hs_'+o.replace(/\W/g,'_').toLowerCase().slice(0,18)]).join(', ')||'None indicated'}${d.hs_other?' + '+d.hs_other:''}
+Ongoing investigations: ${g('bg_ong')}${d.bg_ong_detail?' — '+d.bg_ong_detail:''}
+Early development notes: ${g('bg_dev')}
+Social care involvement: ${g('bg_sc')}${d.bg_sc_detail?' — '+d.bg_sc_detail:''}
+Previous schools: ${g('bg_schls')}
+Cultural/family context: ${g('bg_ctx')}
+
+══════════════════════════════════════
+ATTENDANCE
+══════════════════════════════════════
+Sessions possible (this year): ${g('att_possible')}
+Sessions attended (this year): ${g('att_attended')}
+Attendance % (this year): ${g('att_pct')}%
+Last academic year attendance: ${g('att_lastyear')}
+Authorised absences: ${g('att_auth')}
+Unauthorised absences: ${g('att_unauth')}
+Patterns of absence: ${g('att_pattern')}
+Change over time: ${g('att_change')}
+Known reasons: ${g('att_reason')}
+Impact on learning/relationships: ${g('att_impact')}
+Actions taken by school: ${g('att_action')}
+
+══════════════════════════════════════
+SUPPORT CURRENTLY IN PLACE
+══════════════════════════════════════
+EHCP status: ${g('ehcp')}
+SEND Support Plan: ${g('iep')}${d.iep_detail?' — '+d.iep_detail:''}
+TA / adult support in class: ${g('sup_ta')}
+Interventions and programmes: ${g('sup_int')}
+Specialist advisory teacher: ${g('sup_sat')}
+SALT input: ${g('sup_salt')}
+OT input: ${g('sup_ot')}
+CAMHS / mental health support: ${g('sup_camhs')}
+Other professional involvement: ${g('sup_ext')}
+Environmental adaptations: ${g('sup_env')}
+Behaviour/regulation strategies: ${g('sup_beh')}
+Curriculum adaptations: ${g('sup_curr')}
+What has worked well: ${g('sup_worked')}
+What has not worked: ${g('sup_notworked')}
+What child needs beyond current provision: ${g('sup_gaps')}
+
+══════════════════════════════════════
+MAIN CONCERNS (PRIORITY ORDER)
+══════════════════════════════════════
+`;
+  [{id:'pr_cog',l:'Cognition & Learning'},{id:'pr_com',l:'Communication & Interaction'},{id:'pr_sem',l:'Social, Emotional & Mental Health'},{id:'pr_phy',l:'Physical & Sensory'},{id:'pr_hlt',l:'Health'}]
+    .forEach(a=>{if(d[a.id])r+=`[v] ${a.l}${d[a.id+'_p']?' — Priority: '+d[a.id+'_p']:''}\n`;});
+  if(d.pr_other)r+=`Other: ${d.pr_other}\n`;
+
+  function addSec(title,subs){
+    if(title)r+=`\n══════════════════════════════════════\n${title}\n══════════════════════════════════════\n`;
+    subs.forEach(sub=>{
+      if(sub.special)return;
+      let strengths=[],difficulties=[];
+      sub.ps.forEach(p=>{
+        if(d[p.id+'_s'])strengths.push(`  * ${p.s}`);
+        if(d[p.id+'_d']){
+          let dl=`  * ${p.d}`;
+          if(d[p.id+'_imp'])dl+=`\n      Presentation in school: ${d[p.id+'_imp']}`;
+          if(d[p.id+'_sup'])dl+=`\n      Strategies/support & impact: ${d[p.id+'_sup']}`;
+          difficulties.push(dl);
+        }
+      });
+      if(strengths.length>0||difficulties.length>0||d[sub.n]){
+        r+=`\n${sub.t}\n${'-'.repeat(sub.t.length)}\n`;
+        if(strengths.length>0){r+=`STRENGTHS\n${strengths.join('\n')}\n`;}
+        if(difficulties.length>0){r+=`\nDIFFICULTIES\n${difficulties.join('\n')}\n`;}
+        if(d[sub.n])r+=`\nAdditional notes: ${d[sub.n]}\n`;
+      }
+    });
+  }
+
+  addSec('A. PHYSICAL & SENSORY',TDATA.phy);
+  r+='\nDesired Outcomes — Physical & Sensory:\n';
+  OUTS.phy.forEach(o=>{if(d[o.id])r+=`  ${o.l.split('—')[0].trim()}: ${d[o.id]}\n`;});
+
+  addSec('B. COMMUNICATION & INTERACTION',TDATA.com);
+  r+='\nDesired Outcomes — Communication:\n';
+  OUTS.com.forEach(o=>{if(d[o.id])r+=`  ${o.l.split('—')[0].trim()}: ${d[o.id]}\n`;});
+
+  addSec('C. SOCIAL, EMOTIONAL & MENTAL HEALTH',TDATA.sem);
+  r+='\nDesired Outcomes — SEMH:\n';
+  OUTS.sem.forEach(o=>{if(d[o.id])r+=`  ${o.l.split('—')[0].trim()}: ${d[o.id]}\n`;});
+
+  r+=`\n══════════════════════════════════════\nD. COGNITION & LEARNING — KS1 / KS2\n══════════════════════════════════════\n`;
+  r+=`Overall learning level (teacher assessment): ${g('ll')}\nLearning difficulties characterised as: ${g('lt')}\nReading Age: ${g('ra')}  |  Maths Age: ${g('ma')}\nStandardised scores: ${g('std_scores')}\n\nSubject Attainment:\n`;
+  ['Reading','Writing','Maths','Science','Art / Music','History / Geog','PE / PSHCE'].forEach(s=>{
+    const k='at_'+s.replace(/\W/g,'_').toLowerCase();
+    if(d[k]){const ll={depth:'Greater depth',age:'Age expected',towards:'Working towards',below:'Below expected'};r+=`  ${s}: ${ll[d[k]]||d[k]}${d[k+'_y']?' (working at Year '+d[k+'_y']+')':''}\n`;}
+  });
+  addSec('Cognition & Learning — Subsections',TDATA.cog.filter(s=>!s.special));
+  r+='\nDesired Outcomes — Learning:\n';
+  OUTS.cog.forEach(o=>{if(d[o.id])r+=`  ${o.l.split('—')[0].trim()}: ${d[o.id]}\n`;});
+
+  r+=`\n══════════════════════════════════════\nCHILD'S VOICE (STAFF-OBSERVED)\n══════════════════════════════════════\n`;
+  [['cv_likes','Enjoys / responds positively to in school'],['cv_dislikes','Dislikes / avoids in school'],['cv_school_feel','How child appears to feel about school'],['cv_friends','Friendships and peer relationships observed'],['cv_proud','Observed strengths / pride'],['cv_hard','Hardest things (words or observed behaviour)'],['cv_help','Help child seeks or responds well to'],['cv_future','Stated hopes / motivators']].forEach(([k,l])=>{if(d[k])r+=`${l}: ${d[k]}\n`;});
+
+  r+=`\n══════════════════════════════════════\nTEACHER PROFESSIONAL VIEWS\n══════════════════════════════════════\n`;
+  [['tv_str','Strengths and progress in school'],['tv_con','Main professional concerns'],['tv_compare','Comparison to age-expected attainment and development'],['tv_progress','Progress since joining school or current class'],['tv_typical','Variation in presentation across day/week/term'],['tv_home','School presentation vs home (as reported by parents)'],['tv_triggers','Triggers for distress/dysregulation/avoidance in school'],['tv_strategies','What child responds well to in school'],['tv_concerns_send','Professional view of SEND areas and severity'],['tv_next','What child needs beyond current provision'],['tv_ehcp','Rationale for EHCP (if applicable)'],['tv_ep','Important for EP to know before assessment'],['tv_collab','How to work with EP going forward']].forEach(([k,l])=>{if(d[k])r+=`${l}: ${d[k]}\n`;});
+
+  return r;
+}
+
+function bForm(){
+  document.querySelectorAll('.npill').forEach(p=>p.addEventListener('click',()=>{cAll();ST.si=parseInt(p.dataset.i);render();}));
+  const bb=document.getElementById('bb'),bn=document.getElementById('bn'),bf=document.getElementById('bf');
+  if(bb)bb.onclick=()=>{cAll();ST.si--;render();};
+  if(bn)bn.onclick=()=>{cAll();ST.si++;render();};
+  if(bf)bf.onclick=()=>{cAll();ST.phase='done';render();};
+
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      if(cb.id.startsWith('c_')&&cb.id.endsWith('_d')){
+        const base=cb.id.slice(2,-2);
+        const ex=document.getElementById('dx_'+base);
+        if(ex)ex.classList.toggle('open',cb.checked);
+      }
+      const co=cb.closest('.co');if(co)co.classList.toggle('sel',cb.checked);
+      cAll();
+    });
+  });
+
+  document.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      document.querySelectorAll(`input[name="${r.name}"]`).forEach(x=>{const p=x.closest('.ro');if(p)p.classList.toggle('sel',x.checked);});
+      if(r.name==='bg_ong'){const w=document.getElementById('bg_ong_d');if(w)w.style.display=r.value==='Yes'?'':'none';}
+      if(r.name==='bg_sc'){const w=document.getElementById('bg_sc_d');if(w)w.style.display=r.value==='Yes'?'':'none';}
+      if(r.name==='iep'){const w=document.getElementById('iep_d');if(w)w.style.display=r.value==='Yes'?'':'none';}
+      cAll();
+    });
+  });
+
+  document.querySelectorAll('input[type=number]').forEach(el=>{
+    el.addEventListener('input',()=>{
+      const pos=parseFloat(document.getElementById('fi_att_possible')?.value)||0;
+      const att=parseFloat(document.getElementById('fi_att_attended')?.value)||0;
+      if(pos>0&&att>0&&el.id!=='fi_att_pct'){
+        const pct=Math.round(att/pos*100);
+        const pctInput=document.getElementById('fi_att_pct');
+        if(pctInput){pctInput.value=pct;sv('att_pct',pct);}
+      }
+      cAll();
+    });
+  });
+
+  document.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',cAll);el.addEventListener('change',cAll);});
+}
+
+function cAll(){
+  document.querySelectorAll('[id^="fi_"]').forEach(el=>{sv(el.id.slice(3),el.value);});
+  document.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(cb.id)sv(cb.id.startsWith('c_')?cb.id.slice(2):cb.id,cb.checked);});
+  document.querySelectorAll('input[type=radio]:checked').forEach(r=>{if(r.name)sv(r.name,r.value);});
+  document.querySelectorAll('select').forEach(s=>{if(s.id){const k=s.id.startsWith('fi_')?s.id.slice(3):s.id.startsWith('s_')?s.id.slice(2):s.id;sv(k,s.value);}});
+  document.querySelectorAll('.yrin').forEach(el=>{if(el.id)sv(el.id.slice(3),el.value);});
+  sST();
+}
+
+lST();render();
+</script>
+</body>
+</html>
